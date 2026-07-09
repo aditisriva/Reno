@@ -1,0 +1,30 @@
+// prisma/schema.prisma
+// ============================================================
+// Prisma Schema for Notice Board
+//
+// HOW TO ACTIVATE:
+// 1. Set DATABASE_URL in your .env.local file.
+// 2. Run: npx prisma migrate dev --name init
+// 3. Replace lib/db.js with lib/prismaClient.js (see comments there).
+// 4. Update lib/noticeService.js to use prisma instead of the mock store.
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"  // Change to "sqlite", "mysql", etc. as needed
+  url      = env("DATABASE_URL")
+}
+
+model Notice {
+  id          String   @id @default(cuid())
+  title       String
+  body        String
+  category    String   @default("General")  // "Exam" | "Event" | "General"
+  priority    String   @default("Normal")   // "Normal" | "Urgent"
+  publishDate DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

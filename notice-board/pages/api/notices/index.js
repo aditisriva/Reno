@@ -11,6 +11,14 @@ import {
 } from '../../../lib/noticeService';
 
 export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
   try {
     switch (req.method) {
       // ----------------------------------------------------------
@@ -65,6 +73,6 @@ export default async function handler(req, res) {
     console.error('[/api/notices]', error);
     return res
       .status(500)
-      .json({ success: false, message: 'Internal Server Error' });
+      .json({ success: false, message: error.message || 'Internal Server Error' });
   }
 }
